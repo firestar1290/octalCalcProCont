@@ -1,0 +1,8 @@
+build/*
+out/*
+Drivers/*
+Middlewares/*
+USBX/*
+.mxproject
+*.s
+*.ld
