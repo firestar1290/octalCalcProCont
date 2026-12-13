@@ -117,12 +117,31 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  /*
+  Step 0: init everything into default state
+    0.1: setup usb endpoint
+    0.2: setup queue(s) to hold inputs for processing
+    0.3: examine captured packets from wireshark for connection and input back and forth
+    0.4: reconcile the baud rate, the pro controller is 480 Mbps whereas the U545 USB is 12 Mbps
+  Step 1: connect to controller once plugged in
+    1.1: use sent device descriptor to set up
+  Step 2: convert controller inputs into numbers and operators
+    2.0: dpad 0-3 and face 4-7?
+    2.1: place nums and ops in different queues?
+    2.2: input restrictions mean I can use at most octal (base 8)
+      2.2.1: I can use decimal (base 10) if I give up 2 ops or 1 op and clear
+  Step 3: once = has been input, give result
+    3.1: left to right for now, mdas later
+    3.2: either use a speaker or controller rumble to give result
+      3.2.1: figure out fractional results
+    3.3: clear queue(s) and return to step 2
+  */
   while (1)
   {
 
     /* USER CODE END WHILE */
-
     /* USER CODE BEGIN 3 */
+    
   }
   /* USER CODE END 3 */
 }
