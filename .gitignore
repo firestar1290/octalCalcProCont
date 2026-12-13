@@ -6,3 +6,5 @@ USBX/*
 .mxproject
 *.s
 *.ld
+AZURE_RTOS/*
+FileX/*
