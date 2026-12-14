@@ -19,6 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "app_threadx.h"
 #include "main.h"
+#include "app_usbx.h"
 #include "i2c.h"
 #include "icache.h"
 #include "usb_drd_fs.h"
@@ -100,7 +101,6 @@ int main(void)
   MX_ICACHE_Init();
   MX_USB_DRD_FS_HCD_Init();
   /* USER CODE BEGIN 2 */
-
   /* USER CODE END 2 */
 
   /* Initialize COM1 port (115200, 8 bits (7-bit data + 1 stop bit), no parity */

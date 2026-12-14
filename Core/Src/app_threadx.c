@@ -20,6 +20,11 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "app_threadx.h"
+#include "app_usbx.h"
+#include "app_usbx_host.h"
+#include "tx_api.h"
+#include <stdint.h>
+#include <string.h>
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -33,7 +38,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+#define MAX_QUEUE_SIZE 256
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -43,7 +48,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN PV */
-
+TX_QUEUE* rawInputQueue = NULL;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -87,5 +92,20 @@ void MX_ThreadX_Init(void)
 }
 
 /* USER CODE BEGIN 1 */
-
+//define stuff that's threadx specific, like USBX and queues
+VOID tx_application_define(void *first_unused_memory){
+  VOID* memory_ptr = first_unused_memory;
+  if(MX_USBX_Init(memory_ptr)){
+    //do something
+    return;
+  }
+  if(MX_USBX_Host_Init(memory_ptr)){
+    //do something
+    return;
+  }
+  if(tx_queue_create(rawInputQueue, "raw input queue", sizeof(uint8_t), memory_ptr, MAX_QUEUE_SIZE)){
+    //do something
+    return;
+  }
+}
 /* USER CODE END 1 */

@@ -50,7 +50,7 @@ extern "C" {
 UINT MX_USBX_Init(VOID *memory_ptr);
 
 /* USER CODE BEGIN 1 */
-
+void usbxErrorCallback(UINT, UINT, UINT);
 /* USER CODE END 1 */
 
 #ifdef __cplusplus
