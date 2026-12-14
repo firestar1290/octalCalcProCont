@@ -20,6 +20,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "app_usbx_host.h"
+#include "stm32u545xx.h"
 #include "tx_api.h"
 #include "ux_api.h"
 #include "ux_host_class_hid.h"
@@ -272,7 +273,9 @@ UINT MX_USBX_Host_Stack_Init(void) {
     return UX_ERROR;
   }
 
-  ux_host_stack_hcd_register(_ux_system_host_hcd_stm32_name,_ux_hcd_stm32_initialize, ,(ULONG)&halHostControllerDriverUSBHostFullSpeed);
+  if(ux_host_stack_hcd_register(_ux_system_host_hcd_stm32_name,_ux_hcd_ehci_initialize,PERIPH_BASE,(ULONG)&halHostControllerDriverUSBHostFullSpeed) != UX_SUCCESS){
+    return UX_ERROR;
+  }
   /* USER CODE END MX_USBX_Host_Stack_Init_PreTreatment_1 */
 
   /* USER CODE BEGIN MX_USBX_Host_Stack_Init_PostTreatment */
